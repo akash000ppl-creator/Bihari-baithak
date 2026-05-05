@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gold-light: #F9D976;
+  --color-gold: #D4AF37;
+  --color-gold-dark: #AA8A2E;
+  --color-deep-black: #050505;
+  --color-luxury-gray: #1A1A1A;
+  
+  --font-display: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-deep-black text-white selection:bg-gold selection:text-black overflow-x-hidden;
+  }
+
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+
+  .glass-gold {
+    @apply bg-gold/5 backdrop-blur-xl border border-gold/20 shadow-[0_0_20px_rgba(212,175,55,0.1)];
+  }
+
+  h1, h2, h3 {
+    @apply font-display tracking-tight text-white/90;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
